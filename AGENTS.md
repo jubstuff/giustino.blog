@@ -22,7 +22,7 @@ Blog personale di Giustino Borzacchiello, online dal 2007. Astro statico, conten
 
 3. Usa le categorie già presenti in `src/data/taxonomy.json`, quando ce n'è una adatta. Per i tag nuovi aggiungi lì il nome solo se quello ricavato dallo slug non va bene (`ai` → `AI`).
 4. Le immagini nuove vanno in `public/images/<anno>/`, larghe al massimo 1600 px e con un testo alternativo.
-5. L'anteprima per social e chat (`og:image`) è la `cover`. Se manca, la build la genera dal titolo in `/og/<slug>.png` (`src/lib/og.ts`).
+5. L'anteprima per social e chat (`og:image`) è la `cover`. Se manca, la build la genera dal titolo in `/og/<slug>.png` (`src/lib/og.ts`). Se cambi la grafica, aumenta `?v=` in `Base.astro`: le immagini restano in cache 30 giorni.
 6. Per commentare un testo senza toccarlo c'è la nota a margine, in penna rossa. Va subito prima del paragrafo a cui si affianca, o in fondo al post, con le righe vuote attorno al testo:
 
    ```html
