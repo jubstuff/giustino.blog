@@ -4,6 +4,7 @@ date: 2026-12-29T15:11:52+01:00
 lang: en
 categories: [thoughts]
 tags: [career, work]
+description: "Five archetypes, a touchpad driver and why I get bored after zero to one."
 ---
 
 Some time ago I read [a post by Boris Cherny](https://x.com/bcherny/status/2071379474277613732) about what roles might look like as engineering, product and design melt into each other. Looking at the Claude Code team, he sees five archetypes:
