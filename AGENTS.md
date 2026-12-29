@@ -60,6 +60,7 @@ L'idea è la penna rossa: Giustino si corregge e lascia vedere la versione di pr
 - Colori e misure sono le variabili in cima a `src/styles/global.css`. Il rosso è solo della penna: cancellature, sottolineature, note.
 - Un solo carattere, Besley. `@fontsource/besley` resta alla versione 5: dalla 6 mancano i file `.woff` che servono alle anteprime.
 - La frase cancellata in home è in `src/pages/index.astro`. Se cambia lavoro o città, aggiorna anche `src/content/pages/about-me.md`.
+- Il marchio è la g minuscola di Besley cancellata in rosso: `public/favicon.svg`, da cui derivano `favicon.png` (96 px) e `apple-touch-icon.png` (180 px). Le icone restano in cache 30 giorni: se cambiano, aumenta `?v=` nei link di `Base.astro` e `404.astro`.
 - La 404 è lo schermo di un editor Pascal, il linguaggio con cui Giustino ha iniziato. È l'unica pagina senza `Base.astro`: quello stile non si usa altrove.
 
 ## Regole
