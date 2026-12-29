@@ -12,10 +12,6 @@ I have decided to split my journey in two
 
 I love receiving emails: feel free to send one (or more, if you are the talkative type) to [giustinob@gmail.com](mailto:giustinob@gmail.com).
 
-## Speaking
-
-I’m also a [technical speaker wannabe](https://speakerdeck.com/justb): here you can find some notes and slides from my talks.
-
 ## About this site
 
 This site is built with Astro.
