@@ -8,8 +8,6 @@ Hello, I’m Giustino Borzacchiello. I am a <s>Software Engineer</s> <s>Engineer
 
 In this blog, I write about the things I learn, mainly about digital products, product management, product design and software.
 
-I have decided to split my journey in two
-
 I love receiving emails: feel free to send one (or more, if you are the talkative type) to [giustinob@gmail.com](mailto:giustinob@gmail.com).
 
 ## About this site
