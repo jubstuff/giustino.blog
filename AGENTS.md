@@ -31,6 +31,7 @@ Le parole sono di Giustino: correggi refusi e formattazione, ma non riscrivere i
 - **Gli URL non cambiano mai.** Se rinomini un post, aggiungi il redirect in `nginx.conf`.
 - I file in `public/wp-content/uploads/` mantengono il percorso di WordPress perché sono linkati da fuori: non spostarli.
 - `src/data/comments.json` è l'archivio dei commenti di WordPress (2007-2020). I commenti sono chiusi: il file non si modifica.
+- Il vecchio WordPress è su `wp.giustino.blog`, in `noindex`: è un archivio, non si pubblica più lì.
 - I post vecchi restano come sono, anche quando sono invecchiati.
 - Niente tracker o script di terze parti.
 
@@ -42,4 +43,6 @@ npm run build    # controllo dei tipi + build in dist/
 docker build -t giustino-blog . && docker run --rm -p 8080:80 giustino-blog   # con i redirect di nginx
 ```
 
-`npm run import:wp` importa da WordPress i post che mancano. Serve solo finché il dominio punta a WordPress: dopo il cambio elimina `scripts/`, il comando e le dipendenze `turndown`, `cheerio` e `sharp`.
+Un push su `main` pubblica su Coolify in circa un minuto.
+
+`WP_URL=https://wp.giustino.blog npm run import:wp` importa dall'archivio i post che mancano. Quando non serve più, elimina `scripts/`, il comando e le dipendenze `turndown`, `cheerio` e `sharp`.
