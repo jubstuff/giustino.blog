@@ -23,7 +23,16 @@ Blog personale di Giustino Borzacchiello, online dal 2007. Astro statico, conten
 3. Usa le categorie già presenti in `src/data/taxonomy.json`, quando ce n'è una adatta. Per i tag nuovi aggiungi lì il nome solo se quello ricavato dallo slug non va bene (`ai` → `AI`).
 4. Le immagini nuove vanno in `public/images/<anno>/`, larghe al massimo 1600 px e con un testo alternativo.
 5. L'anteprima per social e chat (`og:image`) è la `cover`. Se manca, la build la genera dal titolo in `/og/<slug>.png` (`src/lib/og.ts`).
-6. Controlla con `npm run dev` e `npm run build`.
+6. Per commentare un testo senza toccarlo c'è la nota a margine, in penna rossa. Va subito prima del paragrafo a cui si affianca, o in fondo al post, con le righe vuote attorno al testo:
+
+   ```html
+   <aside class="note">
+
+   Il commento, in Markdown.
+
+   </aside>
+   ```
+7. Controlla con `npm run dev` e `npm run build`.
 
 ## Da bozza a pubblicato
 
@@ -43,6 +52,15 @@ C'è un solo branch, `main`: ogni push aggiorna entrambi i siti in circa un minu
 - `SHOW_DRAFTS=true` va impostata solo nell'app Coolify di staging, mai in quella di produzione.
 
 Le parole sono di Giustino: correggi refusi e formattazione, ma non riscrivere il testo se non lo chiede.
+
+## Aspetto
+
+L'idea è la penna rossa: Giustino si corregge e lascia vedere la versione di prima.
+
+- Colori e misure sono le variabili in cima a `src/styles/global.css`. Il rosso è solo della penna: cancellature, sottolineature, note.
+- Un solo carattere, Besley. `@fontsource/besley` resta alla versione 5: dalla 6 mancano i file `.woff` che servono alle anteprime.
+- La frase cancellata in home è in `src/pages/index.astro`. Se cambia lavoro o città, aggiorna anche `src/content/pages/about-me.md`.
+- La 404 è lo schermo di un editor Pascal, il linguaggio con cui Giustino ha iniziato. È l'unica pagina senza `Base.astro`: quello stile non si usa altrove.
 
 ## Regole
 

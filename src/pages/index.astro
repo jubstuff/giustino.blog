@@ -1,12 +1,16 @@
 ---
+import Struck from '../components/Struck.astro';
 import Base from '../layouts/Base.astro';
-import { formatDate, getPosts, SITE, summary, unpublished } from '../lib/blog';
+import { formatDate, getPosts, summary, unpublished } from '../lib/blog';
 
 const posts = await getPosts();
 ---
 
 <Base>
-  <h1 class="tagline">{SITE.tagline}</h1>
+  <h1 class="hero">
+    I’m Giustino, a <Struck n={0}>software engineer</Struck> <Struck n={1}>engineering manager</Struck>
+    <span>co-founder</span> in <Struck n={2}>Naples</Struck> <Struck n={3}>Milan</Struck> Turin.
+  </h1>
   <ul class="latest">
     {
       posts.slice(0, 10).map((post) => (

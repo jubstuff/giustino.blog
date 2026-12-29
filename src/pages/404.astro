@@ -1,8 +1,83 @@
 ---
-import Base from '../layouts/Base.astro';
+// L'unica pagina che non usa Base: è lo schermo di un editor Pascal
+import '@fontsource/departure-mono/index.css';
+import { SITE } from '../lib/blog';
 ---
 
-<Base title="Page not found" noindex>
-  <h1>Page not found</h1>
-  <p>This page doesn’t exist, or no longer does. Everything I’ve written is in the <a href="/archive/">archive</a>.</p>
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found - {SITE.title}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="/" data-key="h"><b>H</b>ome</a>
+      <a href="/archive/" data-key="a"><b>A</b>rchive</a>
+      <a href="/about-me/" data-key="b">A<b>b</b>out me</a>
+    </nav>
+    <main>
+      <h1>Error 404: Page not found.</h1>
+      <p class="file" id="file">404</p>
+      <div class="code">
+        <p><b>program</b> PageNotFound;</p>
+        <p><b>uses</b> <a href="/archive/">Archive</a>;</p>
+        <p><b>begin</b></p>
+        <p class="in"><i>{'{ This page doesn’t exist, or no longer does. }'}</i></p>
+        <p class="in">WriteLn(<q>Everything I’ve written is in the <a href="/archive/">archive</a>.</q>);</p>
+        <p><b>end</b>.<span class="cursor" aria-hidden="true"></span></p>
+      </div>
+    </main>
+    <footer>Press H, A or B to go somewhere that exists</footer>
+
+    <script is:inline>
+      // La finestra porta il nome della pagina cercata; H, A e B aprono le voci del menu
+      try {
+        document.getElementById('file').textContent = decodeURIComponent(location.pathname).replace(/^\/|\/$/g, '') || '404';
+      } catch {}
+      addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const link = document.querySelector(`[data-key="${CSS.escape(e.key.toLowerCase())}"]`);
+        if (link) location.href = link.href;
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  * { box-sizing: border-box; }
+  html { background: #0000a8; }
+  body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; margin: 0; color: #ffe94a; font: 22px/1.5 'Departure Mono', monospace; overflow-wrap: anywhere; }
+  p { margin: 0; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  a:hover { background: #c4c6cc; color: #000; text-decoration: none; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  ::selection { background: #c4c6cc; color: #000; }
+
+  nav, footer { padding: 0 0.75rem; background: #c4c6cc; color: #000; font-size: 16.5px; line-height: 1; }
+  nav { display: flex; }
+  nav a { padding: 0.7rem 0.75rem; text-decoration: none; }
+  nav a:hover { background: #000; color: #fff; }
+  nav a:hover b { color: #ff8d7a; }
+  nav b { color: #a80000; font-weight: 400; }
+  footer { padding-block: 0.7rem; padding-inline: 1.5rem; }
+  @media (hover: none) { footer { display: none; } }
+
+  main { position: relative; flex: 1; margin: 2rem clamp(0.75rem, 4vw, 3rem); border: 6px double #fff; }
+  .file { position: absolute; top: 0; left: 50%; translate: -50% -60%; max-width: 86%; padding: 0 1ch; overflow: hidden; background: #0000a8; color: #fff; font-size: 16.5px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+  h1 { margin: 1rem 0 0; padding: 0.35rem clamp(1rem, 4vw, 2.5rem); background: #a80000; color: #fff; font: inherit; }
+  .code { padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2.5rem); }
+  .code b { color: #fff; font-weight: 400; }
+  .code i { color: #8fe9f5; font-style: normal; }
+  .code q { color: #fff; quotes: "'" "'"; }
+  .in { padding-left: 2ch; }
+  .cursor { display: inline-block; width: 1ch; height: 0.18em; margin-left: 0.2ch; background: #fff; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cursor { animation: blink 1.06s steps(2, jump-none) infinite; }
+  }
+  @keyframes blink { to { opacity: 0; } }
+</style>

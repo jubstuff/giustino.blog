@@ -1,0 +1,10 @@
+---
+interface Props {
+  /** Posizione nella frase: i tratti partono uno dopo l'altro. */
+  n: number;
+}
+const { n } = Astro.props;
+const strokes = ['M2 9 C30 5 55 12 98 6', 'M1 7 C25 11 60 4 99 9', 'M3 10 C40 6 70 11 97 5'];
+---
+
+<s style={`--n:${n}`}><slot /><svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d={strokes[n % strokes.length]}></path></svg></s>
