@@ -19,10 +19,14 @@ He also noticed that these aren't really tied to job function. Some designers ar
 
 This is the part that stayed with me. We usually describe people by their skills and by the box they sit in on the org chart. This list is about something else: temperament, the kind of work you're naturally drawn to. I think many companies have played that down, or never found a good way to look at it.
 
-I recognized myself right away. My sweet spot is zero to one: starting from an unsolved problem, collecting the pieces, agreeing on what to do and what not to do, sketching a first solution that works and connecting everything together.
+My sweet spot is zero to one: starting from an unsolved problem, collecting the pieces, agreeing on what to do and what not to do, sketching a first solution that works and connecting everything together.
 
-What I've never enjoyed is going too deep into the details, like staying on the same bug for two weeks. Once the architecture is there and the problem is clear, developing every single detail tends to bore me. Maybe that's also why I've often felt different from other developers.
+I've never enjoyed going too deep into the details. When software was written by hand I hated staying on the same bug for days (or weeks).
 
-A few years ago I wrote that [people do things, not job roles](/people-vs-job-roles/). Back then I was annoyed by the gatekeeping around who is allowed to do what. This feels like the other half of that thought: if the job title doesn't tell you much, what kind of work someone is drawn to might tell you more.
+Once the architecture is there and the problem is clear, developing every single detail tends to bore me. Maybe that's also why I've often felt different from other developers. I can never forget a LUG (Linux User Group) meeting at uni where a person told me _"I've coded a driver for my touchpad this weekend. What did you do?"_
 
-So I'm glad people are talking about it. And I'm curious: which of the five are you, and does your job let you do it?
+A few years ago I wrote that [people do things, not job roles](/people-vs-job-roles/). I was annoyed by the gatekeeping around who is allowed to do what. This feels like the other half of that thought: if the job title doesn't tell you much, what kind of work someone is drawn to might tell you more.
+
+---
+
+I wrote this some months ago, and re-reading this note made me wonder if, after just 6 months, this is still relevant or not. The pace of improvement has accelerated exponentially and probably this model is already outdated. Probably we just have to talk about what one **enjoys** doing.
