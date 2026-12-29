@@ -22,7 +22,8 @@ Blog personale di Giustino Borzacchiello, online dal 2007. Astro statico, conten
 
 3. Usa le categorie già presenti in `src/data/taxonomy.json`, quando ce n'è una adatta. Per i tag nuovi aggiungi lì il nome solo se quello ricavato dallo slug non va bene (`ai` → `AI`).
 4. Le immagini nuove vanno in `public/images/<anno>/`, larghe al massimo 1600 px e con un testo alternativo.
-5. Controlla con `npm run dev` e `npm run build`.
+5. L'anteprima per social e chat (`og:image`) è la `cover`. Se manca, la build la genera dal titolo in `/og/<slug>.png` (`src/lib/og.ts`).
+6. Controlla con `npm run dev` e `npm run build`.
 
 ## Da bozza a pubblicato
 
@@ -62,4 +63,4 @@ docker build -t giustino-blog . && docker run --rm -p 8080:80 giustino-blog   # 
 
 Un push su `main` pubblica su Coolify in circa un minuto.
 
-`WP_URL=https://wp.giustino.blog npm run import:wp` importa dall'archivio i post che mancano. Quando non serve più, elimina `scripts/`, il comando e le dipendenze `turndown`, `cheerio` e `sharp`.
+`WP_URL=https://wp.giustino.blog npm run import:wp` importa dall'archivio i post che mancano. Quando non serve più, elimina `scripts/`, il comando e le dipendenze `turndown` e `cheerio` (`sharp` serve alle anteprime).

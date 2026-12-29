@@ -30,7 +30,7 @@ const t = {
 }[lang];
 ---
 
-<Base title={title} description={summary(entry)} lang={lang} image={post?.data.cover} article={post && date} noindex={!!badge}>
+<Base title={title} description={summary(entry)} lang={lang} image={post?.data.cover ?? `/og/${entry.id}.png`} article={post && date} noindex={!!badge}>
   <article>
     <h1>{title}</h1>
     {
