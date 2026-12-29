@@ -29,4 +29,4 @@ A few years ago I wrote that [people do things, not job roles](/people-vs-job-ro
 
 ---
 
-I wrote this some months ago, and re-reading this note made me wonder if, after just 6 months, this is still relevant or not. The pace of improvement has accelerated exponentially and probably this model is already outdated. Probably we just have to talk about what one **enjoys** doing.
+I wrote this a few months ago, and re-reading it made me wonder if Cherny's list, just 6 months old, is still relevant. The pace of improvement has accelerated exponentially and probably this model is already outdated. Probably we just have to talk about what one **enjoys** doing.
