@@ -1,0 +1,14 @@
+---
+import YearGroups from '../components/YearGroups.astro';
+import Base from '../layouts/Base.astro';
+import { categoryName, categoryPath, getPosts } from '../lib/blog';
+
+const posts = await getPosts();
+const categories = [...new Set(posts.flatMap((p) => p.data.categories))].sort((a, b) => categoryName(a).localeCompare(categoryName(b)));
+---
+
+<Base title="Archive" description={`All ${posts.length} posts by Giustino Borzacchiello since 2007.`}>
+  <h1>Archive</h1>
+  <p class="tags">{categories.map((c) => <a href={`/on/${categoryPath(c)}/`}>{categoryName(c)}</a>)}</p>
+  <YearGroups posts={posts} />
+</Base>

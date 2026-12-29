@@ -1,0 +1,28 @@
+---
+import { formatDate, type Comment, type Lang } from '../lib/blog';
+
+interface Props {
+  comments: Comment[];
+  lang: Lang;
+  parent?: number;
+}
+const { comments, lang, parent } = Astro.props;
+const ids = new Set(comments.map((c) => c.id));
+// Una risposta a un commento che non c'è più risale al primo livello
+const level = comments.filter((c) => (parent ? c.parent === parent : !c.parent || !ids.has(c.parent)));
+---
+
+<ol class="comments">
+  {
+    level.map((c) => (
+      <li id={`comment-${c.id}`}>
+        <p class="comment-meta">
+          {c.url ? <a href={c.url} rel="nofollow ugc noopener">{c.author}</a> : <span>{c.author}</span>}
+          <time datetime={c.date}>{formatDate(new Date(c.date), lang)}</time>
+        </p>
+        <Fragment set:html={c.html} />
+        {comments.some((r) => r.parent === c.id) && <Astro.self comments={comments} lang={lang} parent={c.id} />}
+      </li>
+    ))
+  }
+</ol>

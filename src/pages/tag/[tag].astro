@@ -1,0 +1,19 @@
+---
+import YearGroups from '../../components/YearGroups.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts, tagName } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return [...new Set(posts.flatMap((p) => p.data.tags))].map((tag) => ({
+    params: { tag },
+    props: { name: tagName(tag), posts: posts.filter((p) => p.data.tags.includes(tag)) },
+  }));
+}
+const { name, posts } = Astro.props;
+---
+
+<Base title={name} description={`Posts by Giustino Borzacchiello tagged ${name}.`}>
+  <h1>#{name}</h1>
+  <YearGroups posts={posts} />
+</Base>

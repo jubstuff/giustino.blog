@@ -1,0 +1,64 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Comments from '../components/Comments.astro';
+import Base from '../layouts/Base.astro';
+import { categoryName, categoryPath, formatDate, getComments, getPosts, summary, tagName, type Post } from '../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const pages = await getCollection('pages');
+  return [
+    ...posts.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, newer: posts[i - 1], older: posts[i + 1] } })),
+    ...pages.map((entry) => ({ params: { slug: entry.id }, props: { entry } })),
+  ];
+}
+
+interface Props {
+  entry: Post | CollectionEntry<'pages'>;
+  newer?: Post;
+  older?: Post;
+}
+const { entry, newer, older } = Astro.props;
+const { title, date, lang } = entry.data;
+const post = entry.collection === 'posts' ? entry : undefined;
+const comments = post ? getComments(post.id) : [];
+const { Content } = await render(entry);
+const t = {
+  it: { one: 'commento', many: 'commenti', closed: 'I commenti sono chiusi.', older: 'Precedente', newer: 'Successivo' },
+  en: { one: 'comment', many: 'comments', closed: 'Comments are closed.', older: 'Older', newer: 'Newer' },
+}[lang];
+---
+
+<Base title={title} description={summary(entry)} lang={lang} image={post?.data.cover} article={post && date}>
+  <article>
+    <h1>{title}</h1>
+    {
+      post && (
+        <p class="post-meta">
+          <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+          {post.data.categories.map((c) => <a href={`/on/${categoryPath(c)}/`}>{categoryName(c)}</a>)}
+        </p>
+      )
+    }
+    {post?.data.cover && <img class="cover" src={post.data.cover} alt={post.data.coverAlt} />}
+    <div class="prose"><Content /></div>
+    {post && post.data.tags.length > 0 && <p class="tags">{post.data.tags.map((tag) => <a href={`/tag/${tag}/`}>#{tagName(tag)}</a>)}</p>}
+  </article>
+  {
+    comments.length > 0 && (
+      <section class="comments-section" id="comments">
+        <h2>{comments.length} {comments.length === 1 ? t.one : t.many}</h2>
+        <Comments comments={comments} lang={lang} />
+        <p class="closed">{t.closed}</p>
+      </section>
+    )
+  }
+  {
+    post && (
+      <nav class="siblings" aria-label="Posts">
+        {older && <a href={`/${older.id}/`} rel="prev"><small>{t.older}</small><span lang={older.data.lang}>{older.data.title}</span></a>}
+        {newer && <a class="newer" href={`/${newer.id}/`} rel="next"><small>{t.newer}</small><span lang={newer.data.lang}>{newer.data.title}</span></a>}
+      </nav>
+    )
+  }
+</Base>

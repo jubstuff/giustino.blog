@@ -1,0 +1,45 @@
+# giustino.blog
+
+Blog personale di Giustino Borzacchiello, online dal 2007. Astro statico, contenuti in Markdown.
+
+## Pubblicare un post
+
+1. Crea `src/content/posts/<anno>/<slug>.md`. Il nome del file è l'URL: `la-mia-idea.md` → `/la-mia-idea/`. L'anno della cartella non finisce nell'URL.
+2. Frontmatter:
+
+   ```yaml
+   ---
+   title: "Titolo"
+   date: 2026-12-29T10:00:00+01:00
+   lang: en            # it o en: la lingua del testo
+   categories: [thoughts]
+   tags: [product]     # facoltativi
+   description: "..."  # facoltativa: altrimenti è l'inizio del testo
+   cover: /images/2026/foto.jpg  # facoltativa, con coverAlt
+   draft: true         # finché non è pronto
+   ---
+   ```
+
+3. Usa le categorie già presenti in `src/data/taxonomy.json`, quando ce n'è una adatta. Per i tag nuovi aggiungi lì il nome solo se quello ricavato dallo slug non va bene (`ai` → `AI`).
+4. Le immagini nuove vanno in `public/images/<anno>/`, larghe al massimo 1600 px e con un testo alternativo.
+5. Controlla con `npm run dev`, poi `npm run build`. Bozze e post con data futura si vedono solo in sviluppo. Un post programmato esce alla prima build dopo la sua data, non da solo.
+
+Le parole sono di Giustino: correggi refusi e formattazione, ma non riscrivere il testo se non lo chiede.
+
+## Regole
+
+- **Gli URL non cambiano mai.** Se rinomini un post, aggiungi il redirect in `nginx.conf`.
+- I file in `public/wp-content/uploads/` mantengono il percorso di WordPress perché sono linkati da fuori: non spostarli.
+- `src/data/comments.json` è l'archivio dei commenti di WordPress (2007-2020). I commenti sono chiusi: il file non si modifica.
+- I post vecchi restano come sono, anche quando sono invecchiati.
+- Niente tracker o script di terze parti.
+
+## Comandi
+
+```bash
+npm run dev      # http://localhost:4321
+npm run build    # controllo dei tipi + build in dist/
+docker build -t giustino-blog . && docker run --rm -p 8080:80 giustino-blog   # con i redirect di nginx
+```
+
+`npm run import:wp` importa da WordPress i post che mancano. Serve solo finché il dominio punta a WordPress: dopo il cambio elimina `scripts/`, il comando e le dipendenze `turndown`, `cheerio` e `sharp`.

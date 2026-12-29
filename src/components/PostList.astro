@@ -1,0 +1,20 @@
+---
+import { formatDate, type Post } from '../lib/blog';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+const day = (date: Date) => new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', timeZone: 'Europe/Rome' }).format(date);
+---
+
+<ul class="post-list">
+  {
+    posts.map((post) => (
+      <li>
+        <time datetime={post.data.date.toISOString()} title={formatDate(post.data.date, 'en')}>{day(post.data.date)}</time>
+        <a href={`/${post.id}/`} lang={post.data.lang}>{post.data.title}</a>
+      </li>
+    ))
+  }
+</ul>

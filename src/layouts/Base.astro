@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/dm-sans/index.css';
+import '@fontsource-variable/source-serif-4/index.css';
+import '../styles/global.css';
+import { SITE, type Lang } from '../lib/blog';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: Lang;
+  image?: string;
+  article?: Date;
+  noindex?: boolean;
+}
+
+const { title, description = SITE.tagline, lang = 'en', image, article, noindex } = Astro.props;
+const fullTitle = title ? `${title} - ${SITE.title}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const nav = [
+  ['Home', '/'],
+  ['Archive', '/archive/'],
+  ['About me', '/about-me/'],
+  ['Speaking', '/about-me/speaking/'],
+];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.title} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+    {article && <meta property="article:published_time" content={article.toISOString()} />}
+    <link rel="icon" href="/wp-content/uploads/2023/01/cropped-giustino-favicon.png" type="image/png" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/feed/" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <header class="site-header" lang="en">
+      <a class="site-name" href="/">{SITE.title}</a>
+      <nav aria-label="Main">
+        {nav.map(([label, href]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer" lang="en">
+      <span>{SITE.title}, writing here since 2007</span>
+      <span><a href="/feed/">RSS</a> <a href="/privacy-policy/">Privacy</a></span>
+    </footer>
+  </body>
+</html>
