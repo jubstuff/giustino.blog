@@ -1,73 +1,33 @@
 ---
 title: "Privacy Policy"
-date: 2018-05-20T14:28:16+02:00
+date: 2026-12-29T14:00:00+01:00
 lang: "en"
 ---
 
-## Who we are
+_Last updated: 29 December 2026_
 
-Our website address is: https://giustino.blog.
+This is the personal blog of Giustino Borzacchiello, at https://giustino.blog. It has no accounts, no forms, no analytics and no advertising, and it does not set cookies of its own.
 
-## What personal data we collect and why we collect it
+## Visiting the site
 
-### Comments
+The site runs on a server located in Finland, behind [Cloudflare](https://www.cloudflare.com/privacypolicy/), which delivers the pages and protects them from abuse. As with any website, Cloudflare and the server receive technical data with each request, such as your IP address, your browser and the page you asked for. It is used only to deliver the site, keep it secure and fix problems.
 
-When visitors leave comments on the site we collect the data shown in the comments form, and also the visitor’s IP address and browser user agent string to help spam detection.
+## Old comments
 
-An anonymized string created from your email address (also called a hash) may be provided to the Gravatar service to see if you are using it. The Gravatar service privacy policy is available here: https://automattic.com/privacy/. After approval of your comment, your profile picture is visible to the public in the context of your comment.
+Comments are closed. The ones left in the past are still published under each post, with the name, the website (if any), the date and the text their authors submitted.
 
-### Media
+When the blog ran on WordPress, comments were stored together with the email and IP address of the person who wrote them. That data is not part of this site. It remains only in a private archive of the old blog.
 
-If you upload images to the website, you should avoid uploading images with embedded location data (EXIF GPS) included. Visitors to the website can download and extract any location data from images on the website.
+If you left a comment and want it corrected or removed, email me.
 
-### Contact forms
+## Embedded content
 
-### Cookies
+Some posts include videos, audio or slides from YouTube, Vimeo, TED, TechCrunch, Spotify and Speaker Deck. When you open one of those posts, your browser connects to that service, which receives your IP address and may use cookies under its own privacy policy.
 
-If you leave a comment on our site you may opt-in to saving your name, email address and website in cookies. These are for your convenience so that you do not have to fill in your details again when you leave another comment. These cookies will last for one year.
+## Your rights
 
-If you have an account and you log in to this site, we will set a temporary cookie to determine if your browser accepts cookies. This cookie contains no personal data and is discarded when you close your browser.
+You can ask me for access to your personal data, or to correct it, delete it or stop using it. You can also complain to your data protection authority: in Italy, the [Garante per la protezione dei dati personali](https://www.garanteprivacy.it/).
 
-When you log in, we will also set up several cookies to save your login information and your screen display choices. Login cookies last for two days, and screen options cookies last for a year. If you select “Remember Me”, your login will persist for two weeks. If you log out of your account, the login cookies will be removed.
+## Contact
 
-If you edit or publish an article, an additional cookie will be saved in your browser. This cookie includes no personal data and simply indicates the post ID of the article you just edited. It expires after 1 day.
-
-### Embedded content from other websites
-
-Articles on this site may include embedded content (e.g. videos, images, articles, etc.). Embedded content from other websites behaves in the exact same way as if the visitor has visited the other website.
-
-These websites may collect data about you, use cookies, embed additional third-party tracking, and monitor your interaction with that embedded content, including tracing your interaction with the embedded content if you have an account and are logged in to that website.
-
-### Analytics
-
-## Who we share your data with
-
-## How long we retain your data
-
-If you leave a comment, the comment and its metadata are retained indefinitely. This is so we can recognize and approve any follow-up comments automatically instead of holding them in a moderation queue.
-
-For users that register on our website (if any), we also store the personal information they provide in their user profile. All users can see, edit, or delete their personal information at any time (except they cannot change their username). Website administrators can also see and edit that information.
-
-## What rights you have over your data
-
-If you have an account on this site, or have left comments, you can request to receive an exported file of the personal data we hold about you, including any data you have provided to us. You can also request that we erase any personal data we hold about you. This does not include any data we are obliged to keep for administrative, legal, or security purposes.
-
-## Where we send your data
-
-Visitor comments may be checked through an automated spam detection service.
-
-We use MailerLite as our marketing automation platform. By clicking below to submit this form, you acknowledge that the information you provide will be transferred to MailerLite for processing in accordance with their [Privacy Policy](https://www.mailerlite.com/legal/privacy-policy) and [Terms of Service](https://www.mailerlite.com/legal/terms-of-service).
-
-## Your contact information
-
-## Additional information
-
-### How we protect your data
-
-### What data breach procedures we have in place
-
-### What third parties we receive data from
-
-### What automated decision making and/or profiling we do with user data
-
-### Industry regulatory disclosure requirements
+Giustino Borzacchiello, [giustinob@gmail.com](mailto:giustinob@gmail.com)
