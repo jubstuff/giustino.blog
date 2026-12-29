@@ -1,5 +1,5 @@
 ---
-import { formatDate, type Post } from '../lib/blog';
+import { formatDate, unpublished, type Post } from '../lib/blog';
 
 interface Props {
   posts: Post[];
@@ -13,7 +13,10 @@ const day = (date: Date) => new Intl.DateTimeFormat('en-GB', { day: '2-digit', m
     posts.map((post) => (
       <li>
         <time datetime={post.data.date.toISOString()} title={formatDate(post.data.date, 'en')}>{day(post.data.date)}</time>
-        <a href={`/${post.id}/`} lang={post.data.lang}>{post.data.title}</a>
+        <span>
+          <a href={`/${post.id}/`} lang={post.data.lang}>{post.data.title}</a>
+          {unpublished(post) && <span class="badge" lang="it">{unpublished(post)}</span>}
+        </span>
       </li>
     ))
   }

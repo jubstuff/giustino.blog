@@ -50,10 +50,12 @@ time, small { font-size: 0.875rem; }
 .year { margin-top: 3rem; }
 .year h2 { margin: 0 0 0.5rem; }
 .post-list li { display: grid; grid-template-columns: 4.25rem 1fr; align-items: baseline; border-top: 1px solid var(--line); }
-.post-list a { padding: 0.55rem 0; }
+.post-list a { display: inline-block; padding: 0.55rem 0; }
 
 .post-meta, .tags { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin: 0 0 2rem; font-size: 0.9375rem; }
 .tags { margin-top: 2.5rem; }
+.badge { display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.5rem; background: var(--accent); color: #fff; font: 600 0.8125rem/1.5 var(--sans); vertical-align: middle; }
+.post-meta .badge { margin-left: 0; }
 .cover { display: block; width: 100%; margin: 0 0 2rem; }
 
 .prose > :first-child { margin-top: 0; }

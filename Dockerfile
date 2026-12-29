@@ -3,6 +3,9 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
+# "true" solo nell'app di staging: include bozze e post futuri
+ARG SHOW_DRAFTS=false
+ENV SHOW_DRAFTS=$SHOW_DRAFTS
 RUN npm run build
 
 FROM nginx:alpine

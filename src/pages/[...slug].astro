@@ -2,7 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Comments from '../components/Comments.astro';
 import Base from '../layouts/Base.astro';
-import { categoryName, categoryPath, formatDate, getComments, getPosts, summary, tagName, type Post } from '../lib/blog';
+import { categoryName, categoryPath, formatDate, getComments, getPosts, summary, tagName, unpublished, type Post } from '../lib/blog';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -21,6 +21,7 @@ interface Props {
 const { entry, newer, older } = Astro.props;
 const { title, date, lang } = entry.data;
 const post = entry.collection === 'posts' ? entry : undefined;
+const badge = post && unpublished(post);
 const comments = post ? getComments(post.id) : [];
 const { Content } = await render(entry);
 const t = {
@@ -29,12 +30,13 @@ const t = {
 }[lang];
 ---
 
-<Base title={title} description={summary(entry)} lang={lang} image={post?.data.cover} article={post && date}>
+<Base title={title} description={summary(entry)} lang={lang} image={post?.data.cover} article={post && date} noindex={!!badge}>
   <article>
     <h1>{title}</h1>
     {
       post && (
         <p class="post-meta">
+          {badge && <span class="badge" lang="it">{badge}</span>}
           <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
           {post.data.categories.map((c) => <a href={`/on/${categoryPath(c)}/`}>{categoryName(c)}</a>)}
         </p>

@@ -19,10 +19,16 @@ export interface Comment {
   html: string;
 }
 
-/** Post pubblicati, dal più recente. In sviluppo si vedono anche bozze e post futuri. */
+// Solo in sviluppo e su staging (SHOW_DRAFTS=true): senza la variabile, le bozze restano fuori dalla build
+const showDrafts = import.meta.env.DEV || import.meta.env.SHOW_DRAFTS === 'true';
+const now = new Date();
+
+/** Etichetta di un post non ancora pubblico, o undefined se è pubblicato. */
+export const unpublished = ({ data }: Post) => (data.draft ? 'Bozza' : data.date > now ? 'Programmato' : undefined);
+
+/** Post pubblicati, dal più recente. In sviluppo e su staging si vedono anche bozze e post futuri. */
 export async function getPosts(): Promise<Post[]> {
-  const now = new Date();
-  const posts = await getCollection('posts', ({ data }) => import.meta.env.DEV || (!data.draft && data.date <= now));
+  const posts = await getCollection('posts', (post) => showDrafts || !unpublished(post));
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 

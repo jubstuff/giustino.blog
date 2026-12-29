@@ -22,7 +22,24 @@ Blog personale di Giustino Borzacchiello, online dal 2007. Astro statico, conten
 
 3. Usa le categorie già presenti in `src/data/taxonomy.json`, quando ce n'è una adatta. Per i tag nuovi aggiungi lì il nome solo se quello ricavato dallo slug non va bene (`ai` → `AI`).
 4. Le immagini nuove vanno in `public/images/<anno>/`, larghe al massimo 1600 px e con un testo alternativo.
-5. Controlla con `npm run dev`, poi `npm run build`. Bozze e post con data futura si vedono solo in sviluppo. Un post programmato esce alla prima build dopo la sua data, non da solo.
+5. Controlla con `npm run dev` e `npm run build`.
+
+## Da bozza a pubblicato
+
+C'è un solo branch, `main`: ogni push aggiorna entrambi i siti in circa un minuto.
+
+| | Bozze e post con data futura | Google |
+|---|---|---|
+| https://staging.giustino.blog | visibili, con un'etichetta | escluso (`noindex` in `nginx.conf`) |
+| https://giustino.blog | esclusi dalla build | indicizzato |
+
+1. **Bozza:** crea il post con `draft: true` e fai push. Dai a Giustino il link `https://staging.giustino.blog/<slug>/`.
+2. **Pubblicazione, solo quando Giustino lo chiede:** togli `draft: true`, metti in `date` il momento attuale e fai push. Poi controlla che `https://giustino.blog/<slug>/` risponda 200.
+
+- Un post con data futura non esce da solo: esce al primo push dopo quella data.
+- Le modifiche a grafica e codice in `main` arrivano su entrambi i siti insieme. Se sono grosse, lavora su un branch e provale in locale.
+- Il repo è pubblico: le bozze si possono leggere su GitHub. Non metterci nulla di riservato.
+- `SHOW_DRAFTS=true` va impostata solo nell'app Coolify di staging, mai in quella di produzione.
 
 Le parole sono di Giustino: correggi refusi e formattazione, ma non riscrivere il testo se non lo chiede.
 

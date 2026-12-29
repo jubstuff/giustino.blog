@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { formatDate, getPosts, SITE, summary } from '../lib/blog';
+import { formatDate, getPosts, SITE, summary, unpublished } from '../lib/blog';
 
 const posts = await getPosts();
 ---
@@ -11,7 +11,7 @@ const posts = await getPosts();
     {
       posts.slice(0, 10).map((post) => (
         <li lang={post.data.lang}>
-          <h2><a href={`/${post.id}/`}>{post.data.title}</a></h2>
+          <h2><a href={`/${post.id}/`}>{post.data.title}</a>{unpublished(post) && <span class="badge" lang="it">{unpublished(post)}</span>}</h2>
           <p>{summary(post, 220)}</p>
           <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, post.data.lang)}</time>
         </li>
