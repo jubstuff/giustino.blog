@@ -1,10 +1,9 @@
 ---
-title: "My sweet spot is zero to one"
-date: 2026-12-29T14:54:16+01:00
+title: "What kind of work do you enjoy?"
+date: 2026-12-29T15:11:52+01:00
 lang: en
 categories: [thoughts]
 tags: [career, work]
-draft: true
 ---
 
 Some time ago I read [a post by Boris Cherny](https://x.com/bcherny/status/2071379474277613732) about what roles might look like as engineering, product and design melt into each other. Looking at the Claude Code team, he sees five archetypes:
